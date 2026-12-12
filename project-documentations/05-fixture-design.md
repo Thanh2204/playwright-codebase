@@ -28,6 +28,7 @@ File `fixtures/app.fixture.ts` mở rộng `test` gốc của `@playwright/test`
 | `categoryPage` | `CategoryPage` | Thao tác với màn hình Categories |
 | `tagPage` | `TagPage` | Thao tác với màn hình Tags |
 | `postPage` | `PostPage` | Thao tác với màn hình Posts |
+| `userPage` | `UserPage` | Thao tác với màn hình Users |
 
 Đồng thời file cũng re-export `expect` để các file test chỉ cần import gọn từ một nguồn duy nhất:
 

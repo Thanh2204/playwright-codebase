@@ -4,6 +4,7 @@ import { DashboardPage } from '../pages/dashboard.page';
 import { CategoryPage } from '../pages/category.page';
 import { TagPage } from '../pages/tag.page';
 import { PostPage } from '../pages/post.page';
+import { UserPage } from '../pages/user.page';
 
 type AppFixtures = {
   loginPage: LoginPage;
@@ -11,6 +12,7 @@ type AppFixtures = {
   categoryPage: CategoryPage;
   tagPage: TagPage;
   postPage: PostPage;
+  userPage: UserPage;
 };
 
 export const test = base.extend<AppFixtures>({
@@ -28,6 +30,9 @@ export const test = base.extend<AppFixtures>({
   },
   postPage: async ({ page }, use) => {
     await use(new PostPage(page));
+  },
+  userPage: async ({ page }, use) => {
+    await use(new UserPage(page));
   },
 });
 

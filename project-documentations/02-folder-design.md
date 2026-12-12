@@ -23,7 +23,8 @@ playwright-codebase/
 │   ├── dashboard.page.ts           # Trang Dashboard & Quick Draft
 │   ├── post.page.ts                # Quản lý bài viết (Posts)
 │   ├── category.page.ts            # Quản lý chuyên mục (Categories)
-│   └── tag.page.ts                 # Quản lý thẻ (Tags)
+│   ├── tag.page.ts                 # Quản lý thẻ (Tags)
+│   └── user.page.ts                # Quản lý người dùng (Users)
 ├── fixtures/                       # Playwright Custom Fixtures
 │   └── app.fixture.ts              # Khởi tạo sẵn các Page Object
 ├── utils/                          # Các hàm tiện ích dùng chung
@@ -35,7 +36,8 @@ playwright-codebase/
 │   ├── dashboard.spec.ts           # Test Dashboard & Quick Draft
 │   ├── category.spec.ts            # Test Categories
 │   ├── tag.spec.ts                 # Test Tags
-│   └── post.spec.ts                # Test Posts
+│   ├── post.spec.ts                # Test Posts
+│   └── user.spec.ts                # Test Users & phân quyền theo Role
 ├── .env                            # Lưu thông tin tài khoản (KHÔNG push lên Git)
 ├── .env.example                    # File mẫu biến môi trường (push lên Git)
 ├── .gitignore                      # Danh sách file/thư mục Git bỏ qua

@@ -15,7 +15,8 @@ BasePage (pages/base.page.ts)
  ├── DashboardPage (pages/dashboard.page.ts)
  ├── PostPage (pages/post.page.ts)
  ├── CategoryPage (pages/category.page.ts)
- └── TagPage (pages/tag.page.ts)
+ ├── TagPage (pages/tag.page.ts)
+ └── UserPage (pages/user.page.ts)
 ```
 
 ### Vai trò của `BasePage`
@@ -35,6 +36,7 @@ Chứa các thuộc tính và phương thức tối thiểu dùng chung cho mọ
 | `CategoryPage` | `/wp-admin/edit-tags.php?taxonomy=category` | `goto()`, `createCategory()`, `searchCategory()`, `deleteCategory()` |
 | `TagPage` | `/wp-admin/edit-tags.php?taxonomy=post_tag` | `goto()`, `createTag()`, `searchTag()`, `deleteTag()` |
 | `PostPage` | `/wp-admin/edit.php` | `goto()`, `openNewPost()`, `createDraftPost()`, `searchPost()` |
+| `UserPage` | `/wp-admin/users.php` | `goto()`, `createUser()`, `searchUser()`, `openEditUser()`, `updateUser()`, `deleteUser()` |
 
 ## 4. Nguyên tắc viết POM sạch (Clean POM)
 1. **Khai báo Locator rõ ràng ở đầu class** (dùng `readonly` và khởi tạo trong `constructor`).

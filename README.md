@@ -21,10 +21,10 @@ Toàn bộ quá trình phân tích và thiết kế codebase được ghi chép 
 
 ## 2. Cấu trúc thư mục chính
 
-- [`pages/`](./pages) – Các Page Object Model (`BasePage`, `LoginPage`, `DashboardPage`, `CategoryPage`, `TagPage`, `PostPage`).
+- [`pages/`](./pages) – Các Page Object Model (`BasePage`, `LoginPage`, `DashboardPage`, `CategoryPage`, `TagPage`, `PostPage`, `UserPage`).
 - [`fixtures/`](./fixtures) – Custom Fixture khởi tạo sẵn các Page Object (`app.fixture.ts`).
 - [`utils/`](./utils) – Các hàm tiện ích (`env.ts`, `random.ts`).
-- [`tests/`](./tests) – Các bộ test case theo tính năng (`auth.setup.ts`, `login.spec.ts`, `dashboard.spec.ts`, `category.spec.ts`, `tag.spec.ts`, `post.spec.ts`).
+- [`tests/`](./tests) – Các bộ test case theo tính năng (`auth.setup.ts`, `login.spec.ts`, `dashboard.spec.ts`, `category.spec.ts`, `tag.spec.ts`, `post.spec.ts`, `user.spec.ts`).
 
 ---
 

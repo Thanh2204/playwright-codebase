@@ -14,6 +14,7 @@
 | **Posts (Bài viết)** | Xem danh sách, tìm kiếm, tạo bài viết mới (Block Editor), xóa bài viết | Đã triển khai |
 | **Categories (Chuyên mục)** | Xem danh sách, thêm mới, tìm kiếm, xóa chuyên mục | Đã triển khai |
 | **Tags (Thẻ)** | Xem danh sách, thêm mới, tìm kiếm, xóa thẻ | Đã triển khai |
+| **Users (Người dùng & Phân quyền)** | Tạo user mới, tìm kiếm, chỉnh sửa thông tin/role, xóa user, đăng nhập kiểm tra quyền theo role (`Subscriber`, `Author`) | Đã triển khai |
 | **Media / Pages / Comments / Settings** | Quản lý tệp phương tiện, trang tĩnh, bình luận, cài đặt hệ thống | Chưa triển khai (mở rộng sau) |
 
 ## 3. Các lưu ý quan trọng khi viết Automation Test
