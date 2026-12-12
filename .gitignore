@@ -1,0 +1,19 @@
+# Environment variables (không push lên repo)
+.env
+.env.local
+
+# Dependencies
+node_modules/
+
+# Playwright artifacts & auth state
+playwright-report/
+test-results/
+blob-report/
+playwright/.auth/
+playwright/.cache/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

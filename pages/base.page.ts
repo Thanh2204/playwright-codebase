@@ -1,0 +1,13 @@
+import { Locator, Page } from '@playwright/test';
+
+export class BasePage {
+  constructor(protected readonly page: Page) {}
+
+  async open(path: string, waitUntil: 'load' | 'domcontentloaded' | 'commit' = 'domcontentloaded'): Promise<void> {
+    await this.page.goto(path, { waitUntil });
+  }
+
+  getHeading(): Locator {
+    return this.page.locator('h1').first();
+  }
+}

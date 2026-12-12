@@ -1,0 +1,20 @@
+{
+  "name": "playwright-codebase",
+  "version": "1.0.0",
+  "description": "Clean and simple Playwright TypeScript automation codebase for WordPress Admin (pw-practice-dev.playwrightvn.com)",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:login": "playwright test tests/login.spec.ts",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.0"
+  }
+}
