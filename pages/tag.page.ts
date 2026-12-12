@@ -49,6 +49,6 @@ export class TagPage extends BasePage {
     const row = this.getTagRow(name);
     await row.hover();
     this.page.once('dialog', (dialog) => dialog.accept());
-    await row.getByRole('link', { name: /Delete/i }).click();
+    await row.getByRole('button', { name: /Delete/i }).click();
   }
 }

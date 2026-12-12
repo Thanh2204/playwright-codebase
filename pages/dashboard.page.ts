@@ -22,8 +22,7 @@ export class DashboardPage extends BasePage {
   }
 
   async goto(): Promise<void> {
-    // Dashboard tải nhiều widget nên dùng waitUntil: 'commit' rồi chờ tiêu đề hiển thị
-    await this.open('/wp-admin/index.php', 'commit');
+    await this.open('/wp-admin/index.php', 'domcontentloaded');
     await this.heading.waitFor({ state: 'visible' });
   }
 

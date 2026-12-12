@@ -20,30 +20,27 @@ export class PostPage extends BasePage {
   }
 
   async openNewPost(): Promise<void> {
-    await this.open('/wp-admin/post-new.php', 'commit');
+    await this.open('/wp-admin/post-new.php', 'domcontentloaded');
     await this.dismissWelcomeModalIfVisible();
   }
 
   async dismissWelcomeModalIfVisible(): Promise<void> {
-    const closeModalButton = this.page.getByRole('button', { name: /Close/i });
-    if (await closeModalButton.isVisible({ timeout: 3000 }).catch(() => false)) {
-      await closeModalButton.click();
+    const welcomeCloseButton = this.page.getByRole('dialog').getByRole('button', { name: 'Close' });
+    try {
+      await welcomeCloseButton.waitFor({ state: 'visible', timeout: 2000 });
+      await welcomeCloseButton.click();
+    } catch {
+      // Không có popup chào mừng thì bỏ qua
     }
   }
 
   async createDraftPost(title: string): Promise<void> {
     const editorFrame = this.page.frameLocator('iframe[name="editor-canvas"]');
-    const iframeTitle = editorFrame.getByRole('textbox', { name: /Add title/i });
-    const directTitle = this.page.getByRole('textbox', { name: /Add title/i });
+    const titleInput = editorFrame.getByRole('textbox', { name: /Add title/i });
 
-    if (await iframeTitle.isVisible({ timeout: 5000 }).catch(() => false)) {
-      await iframeTitle.fill(title);
-    } else {
-      await directTitle.fill(title);
-    }
-
+    await titleInput.fill(title);
     await this.page.getByRole('button', { name: /Save draft/i }).click();
-    await this.page.getByText(/Saved/i).waitFor({ state: 'visible' });
+    await this.page.getByRole('button', { name: 'Saved', exact: true }).waitFor({ state: 'visible' });
   }
 
   async searchPost(keyword: string): Promise<void> {
