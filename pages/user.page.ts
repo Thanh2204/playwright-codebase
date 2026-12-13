@@ -113,12 +113,18 @@ export class UserPage extends BasePage {
     await row.hover();
     await row.locator('.delete a').click();
 
-    // Xác nhận xóa trên trang Confirm Deletion của WordPress
+    // Chờ chuyển hẳn sang trang Confirm Deletion của WordPress
+    await this.page.waitForURL(/action=delete/);
+    const confirmSubmit = this.page.locator('#submit');
+    await confirmSubmit.waitFor({ state: 'visible' });
+
     const deleteAllContentOption = this.page.locator('#delete_option0');
     if (await deleteAllContentOption.isVisible()) {
       await deleteAllContentOption.check();
     }
-    await this.page.locator('#submit').click();
-    await this.page.waitForURL(/\/wp-admin\/users\.php/);
+    await confirmSubmit.click();
+    await this.page.waitForURL(
+      (url) => url.pathname.endsWith('/wp-admin/users.php') && !url.searchParams.has('action')
+    );
   }
 }
